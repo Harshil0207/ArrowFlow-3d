@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ArrowFlow 3D — emulator captures</title>
+<style>
+body{background:#eef4ff;color:#092145;font:1rem/1.5 system-ui;margin:3vw auto;padding:0 4vw;max-width:1060px}
+h1{font-size:clamp(2rem,6vw,4rem);letter-spacing:-.04em;margin:0}
+h2{margin:2em 0 .5em}
+section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(255px,100%),1fr));gap:24px}
+figure{margin:0}
+img{width:100%;border-radius:1rem;box-shadow:0 6px 16px #10275a20}
+figcaption{font-weight:650;padding:.5rem 0}
+</style>
+<h1>ArrowFlow 3D</h1>
+<p>Android 17 · Pixel 10 Pro XL emulator. Select an image to inspect the full-resolution capture.</p>
+<main></main>
+<script>
+const chapters=[
+["Level selection",[["before/04-levels","Previous selector"],["home","Current home"],["Chapters","Chapter selection"]]],
+["Daily puzzles",[["before/01-daily","Previous daily puzzle"],["Daily","Ten daily challenges"],["Expert","Expert challenge 10"]]],
+["Playable designs",[["heart","Heart preview"],["Star","Star unlock requirement"],["Pause","Puzzle-specific override"]]],
+["Progress",[["before/05-rewards","Previous rewards"],["Rewards","Current rewards"],["Chapter2Preview","Level 101 developer preview"]]],
+["Level 301 · 104 arrows in the debug renderer",[["StressEconomy","Economy"],["StressBalanced","Balanced"],["StressHigh","High"]]]]
+for(const [title,shots] of chapters){
+const main=document.querySelector("main")
+const h=document.createElement("h2")
+h.textContent=title
+const section=document.createElement("section")
+main.append(h,section)
+for(const [file,label] of shots){
+const fig=document.createElement("figure"),a=document.createElement("a"),img=new Image(),caption=document.createElement("figcaption")
+img.src=a.href=file+".png"
+img.alt=caption.textContent=label
+img.loading="lazy"
+a.append(img)
+fig.append(a,caption)
+section.append(fig)
+}}
+</script>
+</html>

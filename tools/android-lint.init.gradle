@@ -1,0 +1,11 @@
+allprojects {
+    configurations.configureEach {
+        if (name.endsWith("LintChecksClasspath")) {
+            resolutionStrategy.eachDependency { d ->
+                if (d.requested.group == 'androidx.datastore' && d.requested.name in ['datastore','datastore-core']) {
+                    d.useTarget("androidx.datastore:${d.requested.name}-android:1.1.1")
+                }
+            }
+        }
+    }
+}

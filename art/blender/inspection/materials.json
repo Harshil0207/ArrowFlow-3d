@@ -1,0 +1,70 @@
+[
+  {
+    "name": "PORCELAIN",
+    "pbrMetallicRoughness": {
+      "baseColorTexture": {
+        "index": 0
+      },
+      "baseColorFactor": [
+        0.82,
+        0.865,
+        0.89,
+        1
+      ],
+      "roughnessFactor": 0.52,
+      "metallicFactor": 0.04
+    }
+  },
+  {
+    "name": "AVAILABLE",
+    "pbrMetallicRoughness": {
+      "baseColorFactor": [
+        0.025,
+        0.045,
+        0.077,
+        1
+      ],
+      "roughnessFactor": 0.26,
+      "metallicFactor": 0.38
+    }
+  },
+  {
+    "name": "BLOCKED",
+    "pbrMetallicRoughness": {
+      "baseColorFactor": [
+        0.065,
+        0.075,
+        0.1,
+        1
+      ],
+      "roughnessFactor": 0.39,
+      "metallicFactor": 0.23
+    }
+  },
+  {
+    "name": "SELECTED",
+    "pbrMetallicRoughness": {
+      "baseColorFactor": [
+        0.025,
+        0.16,
+        0.9,
+        1
+      ],
+      "roughnessFactor": 0.23,
+      "metallicFactor": 0.25
+    }
+  },
+  {
+    "name": "ESCAPING",
+    "pbrMetallicRoughness": {
+      "baseColorFactor": [
+        0.012,
+        0.46,
+        0.37,
+        1
+      ],
+      "roughnessFactor": 0.26,
+      "metallicFactor": 0.32
+    }
+  }
+]

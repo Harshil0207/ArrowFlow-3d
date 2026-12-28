@@ -1,0 +1,108 @@
+# Number|title|cell pitch|hand-set rows, top to bottom
+# Beginner: establish direction, turns, two-step gates and a choice of openings.
+1|First exit|6|tutorial
+2|Follow the leader|7|ll
+3|Upstream|7|u/U
+4|Right angle|7|.r/rU
+5|The fork|7|.d/lR
+6|Side street|7|Rr/.U
+7|Down the steps|7|dL/D./r.
+8|Two keys|7|u.u/Ul.
+9|Meet in the middle|7|.u/LUl/.u
+10|First switchback|7|lL/rU/.U
+# Easy: indirect locks, empty lanes, opposing flow on parallel tracks.
+11|Back door|7|.rr/.U./rR.
+12|Turnstile|7|rD/.d/lL
+13|River bend|7|.rU/Lu./.U.
+14|Two flights|7|uRr/Ur./.U.
+15|Split rail|7|Lll/.U./rU.
+16|Hourglass|7|.D./rDr/.rR
+17|Short circuit|7|Ull/.U./.rU
+18|Round trip|7|.ul/RU./Lll
+19|Side by side|7|Rru/.UL/rr.
+20|The crossover|7|uLl/U.r/rRu
+# Normal: hooks, longer rails, partial rows and shared blockers.
+21|Letterbox|6|.lL/ruU/.Un
+22|Joining lanes|6|rRe/U.u/ru.
+23|Hinge|6|u.w/ULl/urR
+24|Rowboat|6|rDe/.d./wDl/..l
+25|Kite|6|.rU./LuUl/.uL.
+26|Corkscrew|6|eRu/.nu/LLl/.U.
+27|Footbridge|6|.LLl/.nU./reUu
+28|Parallels|6|ru.r/wu.w/ru.r
+29|Crosswind|6|wll./u.w./.rRu/.n..
+30|Junction|6|.rrU/lwu./.nLl/eU..
+31|Two rivers|6|rs./.DL/lsL/Dl./rR.
+32|Ramparts|6|Luuw/U..U/rReU/.LL.
+33|Twin gates|6|.rr./enUR/.Uu./rRnu
+34|Brackets|6|we../.dLL/rDs./.rRe
+35|Sluice|6|llwL/.Un./erRU/u.Ul
+# Intermediate: staggered staircases, turns that hide long dependencies.
+36|Overpass|6|rERu/..NL/eNU./rU.e
+37|The comb|6|nLlW/NRu./ulL./.rEe
+38|Southbound|6|.sLL/rD.S/.sD./eREr/.D..
+39|Switch yard|6|rRu./.nLW/eUn./.rEu/.n..
+40|Glass steps|6|.REr/uU.U/lnNL/.ULl/EU..
+41|The inlet|6|LuWN/UN.e/ru.n/.NLL/.eEr
+42|Ridge walk|6|rEeu/uNL./.UnL/ru../.nlW
+43|Cross stitch|6|RrS./.dSL/wD.w/..D./wLlW
+44|First knot|6|.uW./wnUl/.NN./rRuN/U.Eu
+45|Double shelf|6|nLLl/.ENu/.NlL/eEU./.nWU
+46|Fan blades|6|S.wL/DEe./S..d/wLsD/.ErR
+47|Trading places|6|.uEn./.NlWL/eU.u./lLuLl
+48|Ribbon cable|6|rU.e/WLn./.nLl/eNeU/.uWL
+49|Herringbone|6|Erun/UNL./rN.U/uWLl/.WnL
+50|Canal lock|6|eRrS/.sLD/rSEd/.D.S/Wllw
+# Hard: alternating corridors, opposing columns and high-turn arrows.
+51|Unfold|5|nWlL/.^Nu/ErUn/.nWL/>N.u/u.JR
+52|Ladder|5|rEeR/U.nU/wLLN/.u^./eReU/.NLl
+53|Carriage return|5|SLe./D.vW/sErd/.S.L/eDsE/.JRe
+54|Stone arch|5|.JuN./UNLlW/e.J.U/lu^Ll/.JU.
+55|Twin streams|5|vNSe/duDn/S^SN/rErU/LlsL
+56|One way glass|5|.llW/NU^./eU.J/LwLl/.^N./rReE
+57|Blind corner|5|.N<l/E.JN/^Wln/Ln^./.JEn/ru.R
+58|Reverse gears|5|rrS./wvLL/.dS./.sWr/Sv.e/LLWl
+59|Backwater|5|L<Uw/N.UL/NeUn/WN^l/ruuR/.Ju.
+60|Narrow crossing|5|rEeU/nnNL/<lM./.UuN/E>Un/.^Wl
+61|Pincer|5|.UUW./.n<LL/lNU^l/.JrUN/LM.NL
+62|Underpass|5|rDS./S.sW/wSDl/.S<l/Dv.J/rRer
+63|Inverted fan|5|UwnL/LWlN/nU^L/ErNu/.U^W/>Rn.
+64|Braided wire|5|EUN.J/lu^Ll/.NUW./eU.Ju/.JR>n
+65|Counterflow|5|uNLL/NU^w/LWLl/.^Nu/ErNR/ru^n
+66|Accordion|5|.rRE/vDSL/S.sL/rEvS/DWSl/LLW<
+67|Marble run|5|rUnN/WnLU/n^LW/.NlW/rEUu/^WM./.JEn
+68|Windmill|5|EruNr/N^LL./u.NWl/.ruNU/<LwLn
+69|Rip current|5|NLLw/rENU/.n^L/EruN/U<Wl/.N^U/erRU
+70|Locksmith|5|.N<Lu/rEnUu/LU^N./lU.NL/.JrUn/WlLM.
+# Expert: split ladders, blind junctions, long release chains.
+71|The weave|5|<LlWN/nUN^./rE8uR/.nw<u/wU^NL/.J>Eu
+72|Sundial|5|.vS<L/S6rD./sDLWl/Rsv.J/D<dL./.Jr>r
+73|High wire|5|R>EnN/^8NWl/WLlu./NN.U^/aEuN8/uNW<l
+74|Castle walls|5|LLcW4/U.M.n/u>EU^/n<M.N/EN^Nf/.LUw<
+75|Drift|5|aUrnN/8<ll./WunNL/.N^LW/NeUuR/>ERuN
+76|Overflow|5|evrSD/.S<Dw/Lv2DL/S.SvW/r6eSD/Wll<L
+77|Night train|5|8c4Wl/N^NnU/>EruN/.8wlL/nUN^l/6eENU
+78|Fishing line|5|r>rEe/U8NL./nULw4/EUN^u/.n<Wl/r6ENu
+79|Squeeze|5|.NWLl./ER^n8U/Uu8M.N/nE>rNU/L<.cWl/.JuUN.
+80|The switch|5|vW4sl/SrES2/.vD<L/2SeRD/sW4LS/R>Eer
+81|Terraces|5|6aREn/f^UNl/NW<L4/U8nwL/6>EnN/nN4LU/.ErU.
+82|Long division|5|.u<WL/N8un4/aeEnN/UWl^L/lN^Lu/8nLWL/EeR>u
+83|Mirrored halls|5|4Wl<L/f^N8u/WNuWc/NU8nW/e>aEu/.^cWl/rU.N8
+84|Pressure valve|5|rESvD/2s<S4/vr6SD/Sw2DL/rEDv2/.sSLw/b>ErR
+85|Jigsaw|5|.JaEn./NL4WlU/^UN8cW/a>EnfN/uM.Wl4/.JEn^U
+86|Inside out|5|fUN4L/n^W<l/6E8uN/LUnWL/8fN<W/NrE>u/4wcLl
+87|Falling water|5|s4vWL/RevD2/2sD<l/S>aED/vbS4W/D2sWl/r>6Ee
+88|Clockwork|5|6E>En/FN84L/nfULw/Wc<l4/ru8Nf/NW^4L/6EaUn
+89|The switchboard|5|L4WclN/8U^NuF/ER6a>n/cW<l4L/fn^N8u/R6a>En
+90|Spindle|5|R>6aE/Nf8^U/L4W<c/N8F^n/Ear>6/84cWL/>ENuf
+# Master: dense interlocks and sustained alternating sweeps.
+91|The vault|5|4W<cLC/FN8^fU/6aE>en/nfW<4C/6>8NFe/4c<WLl/FaE>6n
+92|South station|5|vb2sSW/E>6rBS/2vs4CL/bDS2vL/6>EsB2/S4wC<l/aeR>6E
+93|Fine print|5|6>AaEn/nF8W4C/4CWclL/fN8^UF/AE>6rn/8F4W<c/a6>EnU
+94|Cut crystal|5|.4WcL4/N8f^UF/Ea>6AN/Lc4<Wl/8fNF^U/6E>Aan/F8N4cW/.J>EN.
+95|Drawbridge|5|B2v4Wc/6a>EsD/sC4<wL/b2Sv4C/AE6>rD/2vBC4w/aE6>Rr
+96|Tidal bore|5|C4cWL4/FN8^UF/8wNSvB/fN^4b2/N8cBsD/8F^4CW/f4N2vB/n<cC4w
+97|Thread the needle|5|6aAE>n/4Cw<cL/F^8fNU/E>6aAn/n8CF4W/4Wc<Cw/6>AEaf/N8^4WL
+98|Switchback summit|5|2BbsvC/aE>6SD/C4w<cL/Sv2bBD/6>AaED/B24CWl/2svBC4/AE6>aR
+99|Last turn|5|4cW<C4/F8f^NL/6a>AEn/8F^4CW/c4CW<l/A>6aEn/8^FfnU/4W<Ccl
+100|Grand circuit|5|B2a>6A/vb6E>F/S2BA8N/bC4<Uf/2v6a8F/B4Wc^N/sa>E8F/6Aa>EN

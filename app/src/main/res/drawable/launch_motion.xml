@@ -1,0 +1,11 @@
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt" android:drawable="@drawable/launch_arrows">
+    <target android:name="pair">
+        <aapt:attr name="android:animation">
+            <set android:interpolator="@android:interpolator/fast_out_slow_in">
+                <objectAnimator android:propertyName="scaleX" android:valueFrom="0.7" android:valueTo="1" android:duration="420"/>
+                <objectAnimator android:propertyName="scaleY" android:valueFrom="0.7" android:valueTo="1" android:duration="420"/>
+            </set>
+        </aapt:attr>
+    </target>
+</animated-vector>

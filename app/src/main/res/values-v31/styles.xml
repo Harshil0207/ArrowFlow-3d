@@ -1,0 +1,10 @@
+<resources>
+    <style name="ArrowFlow" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowSplashScreenBackground">@color/launch_paper</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/launch_motion</item>
+        <item name="android:windowBackground">@color/launch_paper</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowSplashScreenAnimationDuration">420</item>
+    </style>
+</resources>

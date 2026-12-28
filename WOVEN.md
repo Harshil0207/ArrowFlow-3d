@@ -1,0 +1,7 @@
+# Chapter 1 full-board paths
+
+Layout 7 extends the bundled routes to Levels 1–3 with 9, 12 and 14 arrows. Levels 4–99 retain layout 6. Run `node tools/weave.cjs` from the repository root to reproduce woven.af. The authoring script grows an arrow backwards from an exposed tip into unused cells. Already placed arrows may block its escape, but no later path can intersect the exit of any earlier arrow. Each trial competes on dependency depth, empty space and bends. The four reference counts deliberately include a shorter puzzle at Level 7.
+
+Coordinates are doubled when loading so neighboring arrowhead bounds remain disjoint. The Android solver validates every decoded board and checks the recorded depth and opening count. The renderer, picker, guides and flight animation share the same geometry. The ruler is a free visual toggle from Level 7. The eraser invokes Undo with its existing scoring rules.
+
+For changes, run `gradlew.bat :app:testDebugUnitTest --tests "*CampaignTest*"`. After successful validation, copy app/build/verified/*.af1 and app/build/campaign-report.tsv to levels, then run `gradlew.bat -Pcoverage :app:qaHost` and `gradlew.bat -Pqa :app:qaDevice`. The campaign report records measured scores. The older tile authoring targets and tests remain for restored layouts, Level 100 and later chapters.

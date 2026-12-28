@@ -1,0 +1,8 @@
+<resources>
+    <style name="ArrowFlow" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@drawable/launch_screen</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+    <color name="launch_paper">#FAFBFD</color>
+    <color name="brand_blue">#214DDA</color>
+</resources>
