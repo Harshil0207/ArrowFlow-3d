@@ -85,6 +85,7 @@ import dev.arrowflow.domain.*
 @Composable fun Shop(w:Wallet,buy:(Item)->Unit,back:()->Unit) {
     Page("Shop",back) {
         Banner(2,"COIN BALANCE","${w.balance} coins","Earn coins from puzzles and daily rewards.")
+        VideoOffer(w,AdBonus.Hint)
         Item.entries.forEach { Offer(it,w,buy) }
         Text("Purchases",style=MaterialTheme.typography.titleMedium)
         val history=w.ledger.asReversed().filter { it.coins<0 }

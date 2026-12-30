@@ -79,6 +79,7 @@ private fun Award.label() = when {
     key.startsWith("Weekly ") -> "Weekly mission · "+key.split(" ")[1]
     key.startsWith("Badge ") -> key.substringAfter("Badge ")+" badge"
     key.startsWith("Shop ") -> key.substringBefore(" #")
+    key.startsWith("Video ") -> "Rewarded ad"
     key.startsWith("Ad ") -> "Bonus hint"
     key.startsWith("Login ") -> "Daily login"
     key.startsWith("Daily ") -> "Challenge "+key.substringAfter('/',"1")

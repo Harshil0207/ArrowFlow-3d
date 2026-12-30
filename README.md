@@ -1,4 +1,4 @@
-﻿# ArrowFlow 3D
+# ArrowFlow 3D
 
 An offline Android puzzle game built with Kotlin and Jetpack Compose. Each board is a maze of winding arrows. Find a clear exit, send an arrow off the screen, and use the space it leaves to free the next one.
 
@@ -33,6 +33,10 @@ Pinch to zoom on dense boards. Use **Ruler** to see exit lanes, **Hint** to high
 | 65 | Rotation | The pink arrow can reverse on alternate moves when its opposite exit is clear. |
 | 80 | Portal | The orange arrow jumps past blockers through paired rings. |
 | 100 | Master puzzles | Several mechanics appear on the same board. |
+
+## Optional rewarded ads
+
+Players can watch an ad for a hint or for one heart after losing a Classic puzzle. Free retries remain available offline. Debug builds use Google sample ads. See [AdMob setup and testing](ADMOB.md).
 
 ## Run the app
 

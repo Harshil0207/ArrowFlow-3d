@@ -114,6 +114,12 @@ class MainActivity : ComponentActivity() {
         viewModelFactory { initializer { FlowModel(app.preferences, dev.arrowflow.data.CampaignStore(app), app.repository) } }
     }
 
+    private val videos by lazy {
+        RewardVideos(this) { bonus,id ->
+            val day=today()
+            model.change { it.earnVideo(bonus,id,day) }
+        }
+    }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableLightBars()
@@ -152,6 +158,7 @@ class MainActivity : ComponentActivity() {
             model.change { it.buy(item,revision,today()) }
         }
         val options by model.effects.collectAsStateWithLifecycle()
+        CompositionLocalProvider(LocalVideos provides videos) {
         GameEffects(options) {
         NavHost(nav, "levels") {
             composable("shop") { Shop(account,buy) { nav.popBackStack() } }
@@ -333,6 +340,7 @@ class MainActivity : ComponentActivity() {
         val destination by nav.currentBackStackEntryAsState()
         key(destination) {
             RewardNotice(account,destination?.destination?.route=="board/{id}")
+        }
         }
         }
         error?.let { StorageError(it) { model.errors.value = null } }

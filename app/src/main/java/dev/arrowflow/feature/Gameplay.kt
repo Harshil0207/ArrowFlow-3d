@@ -369,7 +369,10 @@ class GameModel(loaded:LoadedBoard, private val saved:SavedStateHandle, wallet:W
         AlertDialog(onDismissRequest={ boosters=false },title={ Text("Boosters · ${wallet.balance} coins") },text={
             Column(Modifier.verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(8.dp)) {
                 Text("Erasers count as hints. A shield saves a heart, but a blocked move still counts as an error.")
-                if(wallet.hints==0) Offer(Item.Hint,wallet,buy)
+                if(wallet.hints==0) {
+                    Offer(Item.Hint,wallet,buy)
+                    VideoOffer(wallet,dev.arrowflow.domain.AdBonus.Hint)
+                }
                 if(wallet.erasers>0) Button({
                     model.update { toggleEraser() }
                     boosters=false
@@ -422,6 +425,7 @@ class GameModel(loaded:LoadedBoard, private val saved:SavedStateHandle, wallet:W
                     if(lost && mode==Mode.Survival) Text("${level-1} puzzles cleared · Best run ${stats?.bestRun}")
                     else if(lost) Text("Retry this puzzle with three fresh lives.")
                     if(lost && classic && buy!=null) {
+                        VideoOffer(wallet,dev.arrowflow.domain.AdBonus.Revive) { model.update { revive() } }
                         if(wallet.revives>0) OutlinedButton({ model.update { revive() } }) {Text("Revive · ${wallet.revives} owned")}
                         else Offer(Item.Revive,wallet,buy)
                     }

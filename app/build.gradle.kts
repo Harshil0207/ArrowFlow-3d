@@ -63,6 +63,16 @@ configure<com.android.build.gradle.AppExtension> {
     sourceSets.getByName("main").java.srcDir(if (useFilament) "src/filament/java" else "src/portable/java")
     if (qa && !preview) sourceSets.getByName("androidTest").java.srcDir("src/qaTest/java")
     buildFeatures.compose = true
+    buildFeatures.buildConfig = true
+    // Only the signed production release can request inventory. AdMob identifiers are public.
+    buildTypes.all {
+        val liveAds = production && name == "release"
+        val publisher = if (liveAds) "ca-app-pub-5594088118480842" else "ca-app-pub-3940256099942544"
+        manifestPlaceholders["admobId"] = publisher + if(liveAds) "~5566977121" else "~3347511713"
+        fun unit(id:String) = "\"" + publisher + "/" + (if(liveAds) id else "5224354917") + "\""
+        buildConfigField("String", "REVIVE_UNIT", unit("3944629062"))
+        buildConfigField("String", "HINT_UNIT", unit("2609641296"))
+    }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
@@ -70,6 +80,8 @@ configure<com.android.build.gradle.AppExtension> {
 }
 configure<org.jetbrains.kotlin.gradle.dsl.KotlinAndroidProjectExtension> { compilerOptions.jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17) }
 dependencies {
+    "implementation"("com.google.android.gms:play-services-ads:25.1.0")
+    "implementation"("com.google.android.ump:user-messaging-platform:4.0.0")
     "implementation"("androidx.activity:activity-compose:1.10.1")
     "implementation"("androidx.compose.material3:material3:1.5.0-alpha17")
     "implementation"("androidx.navigation:navigation-compose:2.9.4")

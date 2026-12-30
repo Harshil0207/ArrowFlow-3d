@@ -31,6 +31,8 @@ import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch as launchClaim
 import org.junit.Assert.*
+import dev.arrowflow.domain.earnVideo
+import dev.arrowflow.domain.AdBonus
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -100,7 +102,9 @@ class DeviceTest {
         }
         ActivityScenario.launch(MainActivity::class.java).use { scenario ->
             text("Levels").assertIsDisplayed()
-            assertTrue(runBlocking { SettingsStore(context).introSeen.first() })
+            // The first frame can arrive before the initial DataStore write finishes.
+            val settings=SettingsStore(context)
+            ui.waitUntil(10000) { runBlocking { settings.introSeen.first() } }
             block(scenario)
         }
     }
@@ -602,7 +606,10 @@ class DeviceTest {
     @Test fun offlineDailyClaimIsDurableAndUnique() = launch {
         val permissions=context.packageManager.getPackageInfo(context.packageName,
             android.content.pm.PackageManager.GET_PERMISSIONS).requestedPermissions.orEmpty()
-        assertFalse(android.Manifest.permission.INTERNET in permissions)
+        // Optional ads require network access. The daily claim itself must work with radios off.
+        assertTrue(android.Manifest.permission.INTERNET in permissions)
+        assertEquals("ca-app-pub-3940256099942544/5224354917", BuildConfig.REVIVE_UNIT)
+        assertEquals(BuildConfig.REVIVE_UNIT, BuildConfig.HINT_UNIT)
         val store=CampaignStore(context)
         val before=runBlocking { store.rewards.first() }
         text("Rewards").performClick()
@@ -672,6 +679,24 @@ class DeviceTest {
             assertEquals("RIFF",String(data,0,4,Charsets.US_ASCII))
             assertEquals("WAVE",String(data,8,4,Charsets.US_ASCII))
             assertTrue(data.size in 4000..40000)
+        }
+    }
+
+    @Test fun concurrentVideoCreditsSurviveReload() {
+        val store=CampaignStore(context)
+        val receipt=java.util.UUID.randomUUID().toString()
+        runBlocking {
+            val before=store.rewards.first()
+            kotlinx.coroutines.coroutineScope {
+                repeat(8) {
+                    launchClaim { store.update { it.earnVideo(AdBonus.Revive,receipt,today()) } }
+                }
+            }
+            val saved=CampaignStore(context).rewards.first()
+            assertEquals(before.revives+1,saved.revives)
+            assertEquals(before.hints,saved.hints)
+            assertEquals(before.balance,saved.balance)
+            assertEquals(1,saved.ledger.count { it.key.endsWith(receipt) })
         }
     }
 

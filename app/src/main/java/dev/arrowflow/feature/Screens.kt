@@ -50,6 +50,7 @@ import dev.arrowflow.R
             EffectSwitch("Sound effects",draft.sound) { change(draft.copy(sound=it)) }
             EffectSwitch("Haptic feedback",draft.haptics) { change(draft.copy(haptics=it)) }
             EffectSwitch("Reduce motion",draft.reduced) { change(draft.copy(reduced=it)) }
+            LocalVideos.current?.let { if(it.privacyRequired) TextButton(it::privacy) { Text("Ad privacy choices") } }
             TextButton({ privacy=true }) { Text("Privacy policy") }
             Button(close, Modifier.fillMaxWidth().heightIn(min=48.dp)) { Text("Done") }
         }
